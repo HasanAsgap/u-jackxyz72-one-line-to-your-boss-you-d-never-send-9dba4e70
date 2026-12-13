@@ -8,9 +8,19 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Gate: one non-blank line of 1..200 characters, exactly as judged."""
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"entry is {len(line)} characters, gate is 1..200")
+    if not line.strip():
+        raise ValueError("entry must not be only whitespace")
+    return line
+
+
 def main() -> None:
-    assert "\n" not in LINE
-    assert 1 <= len(LINE) <= 200, len(LINE)
+    validate(LINE)
     out = Path("/output/entry.txt")
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
